@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whitehill</title>
+    <meta
+      name="description"
+      content="Proposal showcasing a modern, responsive hotel website solution focused on increasing direct bookings, optimizing guest experience, and delivering luxury digital branding"
+    />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://Whitehill-proposal.vercel.app/" />
+    <meta property="og:title" content="Whitehill Website Proposal" />
+    <meta
+      property="og:description"
+      content="See the technical and design vision for a high-performance hotel website with amazing features and seamless mobile responsiveness."
+    />
+    <meta
+      property="og:image"
+      content="https://Whitehill-proposal.vercel.app/logo.png"
+    />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://Whitehill-proposal.vercel.app/" />
+    <meta property="twitter:title" content="Whitehill Website Proposal" />
+    <meta
+      property="twitter:description"
+      content="See the technical and design vision for a high-performance hotel website with amazing features and seamless mobile responsiveness."
+    />
+    <meta
+      property="twitter:image"
+      content="https://Whitehill-proposal.vercel.app/logo.png"
+      <
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/logo.png" type="image">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: "#D4AF37",
+              "dark-blue": "#1E3A5F",
+              "light-blue": "#4A6FA5",
+              cream: "#F5F5F0",
+            },
+            fontFamily: {
+              serif: ["Playfair Display", "serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth !important;
+      }
+
+      .hero-bg {
+        background: linear-gradient(
+            rgba(30, 58, 95, 0.7),
+            /* Changed from 0.85 */ rgba(30, 58, 95, 0.75)
+              /* Changed from 0.9 */
+          ),
+          url("/bg.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+      .feature-card {
+        transition: transform 0.3s ease;
+      }
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+      .package-card {
+        transition: all 0.3s ease;
+      }
+      .package-card:hover {
+        transform: scale(1.03);
+      }
+      .premium-package {
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+      }
+      .section-divider {
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #d4af37,
+          transparent
+        );
+      }
+      /* WhatsApp Floating Button */
+      .whatsapp-float {
+        position: fixed;
+        width: 60px;
+        height: 60px;
+        bottom: 25px;
+        right: 25px;
+        background: #25d366;
+        color: white;
+        border-radius: 50%;
+        text-align: center;
+        font-size: 28px;
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        cursor: pointer;
+        z-index: 1000;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        animation: pulse 2s infinite;
+      }
+
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        background: #128c7e;
+      }
+
+      .whatsapp-float:active {
+        transform: scale(0.95);
+      }
+
+      /* Pulse animation */
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        }
+        50% {
+          box-shadow: 0 4px 20px rgba(37, 211, 102, 0.7),
+            0 0 0 10px rgba(37, 211, 102, 0.1);
+        }
+        100% {
+          box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        }
+      }
+
+      /* WhatsApp icon SVG */
+      .whatsapp-icon {
+        width: 32px;
+        height: 32px;
+        fill: currentColor;
+      }
+
+      /* Tooltip */
+      .whatsapp-float::before {
+        content: "Chat with us!";
+        position: absolute;
+        right: 70px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #333;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        font-family: Arial, sans-serif;
+      }
+
+      .whatsapp-float::after {
+        content: "";
+        position: absolute;
+        right: 60px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 6px solid transparent;
+        border-left-color: #333;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .whatsapp-float:hover::before,
+      .whatsapp-float:hover::after {
+        opacity: 1;
+      }
+
+      /* Mobile responsiveness */
+      @media (max-width: 768px) {
+        .whatsapp-float {
+          width: 55px;
+          height: 55px;
+          bottom: 20px;
+          right: 20px;
+          font-size: 25px;
+        }
+
+        .whatsapp-icon {
+          width: 28px;
+          height: 28px;
+        }
+
+        .whatsapp-float::before {
+          display: none; /* Hide tooltip on mobile */
+        }
+      }
+
+      footer {
+        background: #000;
+        color: white;
+        padding: 50px 0 20px;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* .contact-info {
+            margin-bottom: 30px;
+        } */
+
+      .contact-info p {
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .contact-info i {
+        margin-right: 10px;
+        color: var(--secondary);
+      }
+
+      .copyright {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body class="font-sans bg-cream">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center">
+            <span class="text-dark-blue font-serif text-xl font-bold"
+              >Whitehill Proposal</span
+            >
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#home" class="text-dark-blue hover:text-gold transition"
+              >Home</a
+            >
+            <a
+              href="#features"
+              class="text-dark-blue hover:text-gold transition"
+              >Features</a
+            >
+            <a
+              href="#packages"
+              class="text-dark-blue hover:text-gold transition"
+              >Packages</a
+            >
+            <a
+              href="#developer"
+              class="text-dark-blue hover:text-gold transition"
+              >About Me</a
+            >
+            <button
+              class="bg-gold text-white px-4 py-2 rounded hover:bg-yellow-600 transition"
+            >
+              Contact
+            </button>
+          </div>
+          <div class="md:hidden flex items-center">
+            <button id="mobile-menu-button" class="text-dark-blue">
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div
+        id="mobile-menu"
+        class="md:hidden hidden bg-white px-2 pt-2 pb-3 space-y-1 sm:px-3"
+      >
+        <a href="#home" class="block px-3 py-2 text-dark-blue hover:text-gold"
+          >Home</a
+        >
+        <a
+          href="#features"
+          class="block px-3 py-2 text-dark-blue hover:text-gold"
+          >Features</a
+        >
+        <a
+          href="#packages"
+          class="block px-3 py-2 text-dark-blue hover:text-gold"
+          >Packages</a
+        >
+        <a
+          href="#developer"
+          class="block px-3 py-2 text-dark-blue hover:text-gold"
+          >About Me</a
+        >
+        <button class="w-full text-left px-3 py-2 bg-gold text-white rounded">
+          Contact
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="hero-bg pt-16 min-h-screen flex items-center justify-center text-white"
+    >
+      <div class="max-w-4xl mx-auto text-center px-4">
+        <h1 class="text-4xl md:text-6xl font-serif font-bold mb-6">
+          Elevate Your Hotel's Online Presence
+        </h1>
+        <p class="text-xl md:text-2xl mb-8">
+          Professional Web Development Solutions for Modern Hotels
+        </p>
+        <p class="text-lg mb-10 max-w-2xl mx-auto">
+          I create stunning, high-converting websites that showcase your hotel's
+          unique character while driving direct bookings and increasing revenue.
+        </p>
+        <button
+          class="bg-gold text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-yellow-600 transition transform hover:scale-105"
+          onclick="viewPackages()"
+          id="packageBtn"
+        >
+          View My Packages
+        </button>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-serif font-bold text-dark-blue">
+            Website Features That Convert
+          </h2>
+          <div class="w-24 h-1 bg-gold mx-auto mt-4"></div>
+          <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+            I implement these essential features to create hotel websites that
+            not only look beautiful but also drive bookings and enhance guest
+            experience.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Feature 1 -->
+          <div
+            class="feature-card bg-cream rounded-lg overflow-hidden shadow-lg p-6"
+          >
+            <div class="text-gold text-center mb-4">
+              <i class="fas fa-star text-3xl"></i>
+            </div>
+            <h3
+              class="text-xl font-serif font-semibold text-dark-blue mb-3 text-center"
+            >
+              Stunning Hero Section
+            </h3>
+            <p class="text-gray-600 mb-4">
+              First impressions matter. I create captivating hero sections with
+              high-quality imagery that immediately communicates your hotel's
+              class and directs visitors to book.
+            </p>
+            <ul class="text-gray-600 text-sm">
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>Background
+                image/video showcase
+              </li>
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>Prominent "Book Now"
+                call-to-action
+              </li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>Hotel branding and
+                slogan display
+              </li>
+            </ul>
+          </div>
+
+          <!-- Feature 2 -->
+          <div
+            class="feature-card bg-cream rounded-lg overflow-hidden shadow-lg p-6"
+          >
+            <div class="text-gold text-center mb-4">
+              <i class="fas fa-hotel text-3xl"></i>
+            </div>
+            <h3
+              class="text-xl font-serif font-semibold text-dark-blue mb-3 text-center"
+            >
+              Compelling About Section
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Build trust and connection with potential guests through a
+              well-crafted about section that tells your hotel's unique story
+              and highlights your values.
+            </p>
+            <ul class="text-gray-600 text-sm">
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>Hotel story and
+                mission statement
+              </li>
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>Values and awards
+                showcase
+              </li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>Team and property
+                photos
+              </li>
+            </ul>
+          </div>
+
+          <!-- Feature 3 -->
+          <div
+            class="feature-card bg-cream rounded-lg overflow-hidden shadow-lg p-6"
+          >
+            <div class="text-gold text-center mb-4">
+              <i class="fas fa-bed text-3xl"></i>
+            </div>
+            <h3
+              class="text-xl font-serif font-semibold text-dark-blue mb-3 text-center"
+            >
+              Rooms & Suites Showcase
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Your hotel's product catalog. I design attractive room displays
+              that help guests visualize their stay and make booking decisions
+              with confidence.
+            </p>
+            <ul class="text-gray-600 text-sm">
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>Room types with
+                photos and descriptions
+              </li>
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>Amenities and pricing
+                display
+              </li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>Direct booking
+                buttons for each room
+              </li>
+            </ul>
+          </div>
+
+          <!-- Feature 4 -->
+          <div
+            class="feature-card bg-cream rounded-lg overflow-hidden shadow-lg p-6"
+          >
+            <div class="text-gold text-center mb-4">
+              <i class="fas fa-calendar-check text-3xl"></i>
+            </div>
+            <h3
+              class="text-xl font-serif font-semibold text-dark-blue mb-3 text-center"
+            >
+              Seamless Booking System
+            </h3>
+            <p class="text-gray-600 mb-4">
+              The heart of your online revenue. I implement intuitive booking
+              systems that make reservation simple and secure for your guests.
+            </p>
+            <ul class="text-gray-600 text-sm">
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>Calendar/date picker
+                functionality
+              </li>
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>Room selection and
+                guest management
+              </li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>Payment gateway
+                integration
+              </li>
+            </ul>
+          </div>
+
+          <!-- Feature 5 -->
+          <div
+            class="feature-card bg-cream rounded-lg overflow-hidden shadow-lg p-6"
+          >
+            <div class="text-gold text-center mb-4">
+              <i class="fas fa-images text-3xl"></i>
+            </div>
+            <h3
+              class="text-xl font-serif font-semibold text-dark-blue mb-3 text-center"
+            >
+              Immersive Gallery
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Showcase your property's best features with a visually stunning
+              gallery that builds excitement and trust with potential guests.
+            </p>
+            <ul class="text-gray-600 text-sm">
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>High-quality photo
+                displays
+              </li>
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>Virtual tour or 360°
+                views
+              </li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>Organized by property
+                areas
+              </li>
+            </ul>
+          </div>
+
+          <!-- Feature 6 -->
+          <div
+            class="feature-card bg-cream rounded-lg overflow-hidden shadow-lg p-6"
+          >
+            <div class="text-gold text-center mb-4">
+              <i class="fas fa-comments text-3xl"></i>
+            </div>
+            <h3
+              class="text-xl font-serif font-semibold text-dark-blue mb-3 text-center"
+            >
+              Social Proof Section
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Build credibility and trust by showcasing real guest experiences
+              through testimonials and reviews.
+            </p>
+            <ul class="text-gray-600 text-sm">
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>Guest reviews with
+                ratings
+              </li>
+              <li class="mb-1">
+                <i class="fas fa-check text-gold mr-2"></i>Reviewer names and
+                photos
+              </li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>Integration with
+                review platforms
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center">
+          <p class="text-gray-600 mb-6">
+            And many more features including restaurant displays, event spaces,
+            location maps, contact systems, and blog functionality.
+          </p>
+          <a
+            href="#packages"
+            class="bg-dark-blue text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition"
+            >See Complete Package Details</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-16 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-serif font-bold text-dark-blue">
+            Website Development Packages
+          </h2>
+          <div class="w-24 h-1 bg-gold mx-auto mt-4"></div>
+          <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+            Choose the package that best fits your hotel's needs and budget. All
+            packages include responsive design and basic SEO.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Basic Package -->
+          <div
+            class="package-card bg-white rounded-lg overflow-hidden shadow-lg"
+          >
+            <div class="bg-gray-200 py-4 px-6">
+              <h3
+                class="text-2xl font-serif font-bold text-dark-blue text-center"
+              >
+                Basic
+              </h3>
+              <p class="text-gold text-center text-lg font-semibold">
+                &#8358;350,000
+              </p>
+            </div>
+            <div class="p-6">
+              <ul class="text-gray-600 mb-6">
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Hero Section with
+                  Booking CTA
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>About Hotel Section
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Rooms & Suites
+                  Display
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Basic Contact Form
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Image Gallery
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Location & Map
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-times text-gray-400 mr-2"></i
+                  ><span class="text-gray-400">Booking System</span>
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-times text-gray-400 mr-2"></i
+                  ><span class="text-gray-400">Payment Integration</span>
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-times text-gray-400 mr-2"></i
+                  ><span class="text-gray-400">Restaurant Section</span>
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-times text-gray-400 mr-2"></i
+                  ><span class="text-gray-400">Events Section</span>
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-times text-gray-400 mr-2"></i
+                  ><span class="text-gray-400">Blog/News Section</span>
+                </li>
+              </ul>
+              <a
+                href="https://wa.me/2349039977439?text=Hello%2C%20I%27m%20reaching%20out%20from%20Whitehill.%20I%20selected%20the%20basic%20package."
+                target="_blank"
+                rel="noopener"
+              >
+                <button
+                  class="w-full bg-gray-200 text-dark-blue py-2 rounded hover:bg-gray-300 transition"
+                >
+                  Select Basic
+                </button>
+              </a>
+            </div>
+          </div>
+
+          <!-- Standard Package -->
+          <div
+            class="package-card bg-white rounded-lg overflow-hidden shadow-lg transform scale-105"
+          >
+            <div class="bg-light-blue py-4 px-6 text-white">
+              <h3 class="text-2xl font-serif font-bold text-center">
+                Standard
+              </h3>
+              <p class="text-center text-lg font-semibold">&#8358;600,000</p>
+              <p class="text-center text-sm mt-1">Most Popular</p>
+            </div>
+            <div class="p-6">
+              <ul class="text-gray-600 mb-6">
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Everything in Basic
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Integrated Booking
+                  System
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Payment Gateway
+                  Integration
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i
+                  >Testimonials/Reviews Section
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Restaurant & Dining
+                  Section
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Events & Conference
+                  Section
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Advanced Contact
+                  Forms
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>WhatsApp
+                  Integration
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-times text-gray-400 mr-2"></i
+                  ><span class="text-gray-400">Blog/News Section</span>
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-times text-gray-400 mr-2"></i
+                  ><span class="text-gray-400">Advanced SEO Setup</span>
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-times text-gray-400 mr-2"></i
+                  ><span class="text-gray-400">Monthly Maintenance</span>
+                </li>
+              </ul>
+              <a
+                href="https://wa.me/2349039977439?text=Hello%2C%20I%27m%20reaching%20out%20from%20Whitehill.%20I%20selected%20the%20standard%20package."
+                target="_blank"
+                rel="noopener"
+              >
+                <button
+                  class="w-full bg-light-blue text-white py-2 rounded hover:bg-blue-700 transition"
+                >
+                  Select Standard
+                </button>
+              </a>
+            </div>
+          </div>
+
+          <!-- Premium Package -->
+          <div
+            class="package-card bg-white rounded-lg overflow-hidden shadow-lg premium-package"
+          >
+            <div class="bg-gold py-4 px-6 text-white">
+              <h3 class="text-2xl font-serif font-bold text-center">Premium</h3>
+              <p class="text-center text-lg font-semibold">&#8358;1 Million</p>
+            </div>
+            <div class="p-6">
+              <ul class="text-gray-600 mb-6">
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Everything in
+                  Standard
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Blog/News Section
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Advanced SEO
+                  Optimization
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Email Confirmation
+                  System
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Multi-language
+                  Support
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Virtual Tour
+                  Integration
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Loyalty Program
+                  Integration
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Social Media
+                  Integration
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>3 Months Technical
+                  Support
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Training Session
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-check text-gold mr-2"></i>Priority
+                  Development
+                </li>
+              </ul>
+              <a
+                href="https://wa.me/2349039977439?text=Hello%2C%20I%27m%20reaching%20out%20from%20Whitehill.%20I%20selected%20the%20premium%20package."
+                target="_blank"
+                rel="noopener"
+              >
+                <button
+                  class="w-full bg-gold text-white py-2 rounded hover:bg-yellow-600 transition"
+                >
+                  Select Premium
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 bg-white rounded-lg shadow-lg p-8">
+          <h3
+            class="text-2xl font-serif font-bold text-dark-blue text-center mb-6"
+          >
+            Not Sure Which Package Is Right For You?
+          </h3>
+          <p class="text-gray-600 text-center mb-6">
+            Contact me for a free consultation. I'll assess your needs and
+            recommend the perfect solution for your hotel.
+          </p>
+          <div class="text-center">
+            <a
+              href="https://wa.me/2349039977439?text=Hello%2C%20I%27m%20reaching%20out%20from%20Whitehill.%20I%20need%20a%20free%20consultation."
+              target="_blank"
+              rel="noopener"
+            >
+              <button
+                class="bg-dark-blue text-white px-8 py-3 rounded-lg hover:bg-blue-800 transition"
+              >
+                Schedule a Free Consultation
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Developer Section -->
+    <section id="developer" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-serif font-bold text-dark-blue">
+            About The Developer
+          </h2>
+          <div class="w-24 h-1 bg-gold mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div>
+            <img
+              src="/me-color.jpg"
+              alt="Web Developer"
+              class="rounded-lg shadow-lg w-full"
+            />
+          </div>
+          <div>
+            <h3 class="text-2xl font-serif font-semibold text-dark-blue mb-4">
+              Professional Web Developer
+            </h3>
+            <p class="text-gray-600 mb-6">
+              With over 5 years of experience in web development, I specialize
+              in creating beautiful, functional websites for the hospitality
+              industry. I understand that a hotel's website is often the first
+              point of contact with potential guests, and I build sites that
+              make lasting impressions.
+            </p>
+
+            <h4 class="text-xl font-semibold text-dark-blue mb-2">
+              My Expertise
+            </h4>
+            <ul class="text-gray-600 mb-6 grid grid-cols-2 gap-2">
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>HTML5, CSS, React Js,
+                Next Js
+              </li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>JavaScript & jQuery
+              </li>
+              <li><i class="fas fa-check text-gold mr-2"></i>Tailwind CSS</li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>Responsive Design
+              </li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>Booking System
+                Integration
+              </li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>Payment Gateway Setup
+              </li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>SEO Optimization
+              </li>
+              <li>
+                <i class="fas fa-check text-gold mr-2"></i>Performance
+                Optimization
+              </li>
+            </ul>
+
+            <h4 class="text-xl font-semibold text-dark-blue mb-2">
+              My Process
+            </h4>
+            <ol class="text-gray-600 list-decimal pl-5 mb-6">
+              <li class="mb-2">
+                Consultation to understand your hotel's unique needs
+              </li>
+              <li class="mb-2">Design mockups for your approval</li>
+              <li class="mb-2">Development with regular progress updates</li>
+              <li class="mb-2">Testing across devices and browsers</li>
+              <li>Launch and post-launch support</li>
+            </ol>
+
+            <div class="flex space-x-4">
+              <a
+                href="https://wa.me/2349039977439?text=Hello%2C%20I%27m%20reaching%20out%20from%20Whitehill..%0AMy%20name%20is%20...%20"
+                target="_blank"
+                rel="noopener"
+              >
+                <button
+                  class="bg-gold text-white px-6 py-2 rounded hover:bg-yellow-600 transition"
+                >
+                  Contact me
+                </button>
+              </a>
+
+              <a
+                href="https://linktree-justdavid-tech.vercel.app/"
+                target="_blank"
+                rel="noopener"
+              >
+                <button
+                  class="border border-dark-blue text-dark-blue px-6 py-2 rounded hover:bg-dark-blue hover:text-white transition"
+                >
+                  Linktree
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/2349039977439?text=Hello%2C%20I%27m%20reaching%20out%20from%20Whitehill..%0AMy%20name%20is%20...%20"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener"
+    >
+      <svg class="whatsapp-icon" viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.386"
+        />
+      </svg>
+    </a>
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="contact-info">
+            <p><i class="fas fa-envelope"></i> justdavidtech@gmail.com</p>
+            <p><i class="fas fa-phone"></i> 09039977439</p>
+          </div>
+          <div class="copyright">
+            <p>&copy; 2025 Whitehill. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script defer>
+      // Mobile menu toggle
+      document
+        .getElementById("mobile-menu-button")
+        .addEventListener("click", function () {
+          const menu = document.getElementById("mobile-menu");
+          menu.classList.toggle("hidden");
+        });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (!mobileMenu.classList.contains("hidden")) {
+              mobileMenu.classList.add("hidden");
+            }
+          }
+        });
+      });
+
+      function viewPackages() {
+        const btn = document.getElementById("packageBtn");
+
+        btn.addEventListener("click", () => {
+          location.href = "#packages";
+        });
+      }
+      //       function viewPackages() {
+      //   document.getElementById("packageBtn").addEventListener("click", () => {
+      //     // 1. Get the target section
+      //     const packagesSection = document.getElementById("packages");
+
+      //     // 2. Use scrollIntoView with the 'smooth' option
+      //     packagesSection.scrollIntoView({
+      //       behavior: "smooth"
+      //     });
+
+      //     // Optional: Update the URL hash without jumping
+      //     history.pushState(null, null, '#packages');
+      //   });
+      // }
+    </script>
+  </body>
+</html>
